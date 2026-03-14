@@ -1,0 +1,27 @@
+#include <iostream>
+#include <vector>
+
+std::vector<int> createSequence(int n)
+{
+    std::vector<int> sequence;
+    for (int i = 1; i <= n; i++) { // ✅ start at 1, go up to AND including n
+        sequence.push_back(i);
+    }
+    return sequence;
+}
+
+int sumVector(const std::vector<int>& vec)
+{
+    int sum = 0;
+    for (int i = 0; i < vec.size(); i++) {
+        sum += vec[i];
+    }
+    return sum;
+}
+
+int main()
+{
+    std::cout << sumVector(createSequence(25)) << std::endl;  // 325
+    std::cout << sumVector(createSequence(100)) << std::endl; // 5050
+    return 0;
+}
