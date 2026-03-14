@@ -1,0 +1,27 @@
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+int findIndex(const std::vector<int>& vec, int value)
+{
+    // std::find searches the range and returns an ITERATOR pointing to the found element
+    // if not found, it returns vec.end() (a special "past the end" iterator)
+    auto it = std::find(vec.begin(), vec.end(), value);
+
+    if (it == vec.end()) {
+        return -1; // iterator hit the end without finding anything
+    }
+
+    // std::distance counts how many steps from begin() to our iterator
+    // that count IS the zero-based index
+    return std::distance(vec.begin(), it);
+}
+
+int main()
+{
+    std::vector<int> numbers = {10, 20, 30, 40, 50};
+    std::cout << findIndex(numbers, 30)  << std::endl; // 2
+    std::cout << findIndex(numbers, 100) << std::endl; // -1
+    std::cout << findIndex(numbers, 10)  << std::endl; // 0
+    return 0;
+}
