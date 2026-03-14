@@ -1,0 +1,48 @@
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <random>
+
+std::vector<int> generateSequence(int n)
+{
+    std::vector<int> sequence(n); // pre-allocate n slots — required before std::generate can fill them
+
+    // std::mt19937 is a fast, high-quality random number engine
+    std::random_device rd;          // seeds from hardware entropy (truly random seed)
+    std::mt19937 gen(rd());         // plug seed into the engine
+    std::uniform_int_distribution<int> dist(1, 100); // defines the 1–100 range
+
+    // std::generate walks the range and calls the lambda once per slot
+    // each call returns a new random number that fills that position
+    std::generate(sequence.begin(), sequence.end(), [&]() {
+        return dist(gen); // generate one random int in [1, 100]
+    });
+
+    return sequence;
+}
+
+std::vector<int> squareElements(const std::vector<int>& input)
+{
+    std::vector<int> result(input.size()); // pre-allocate same size as input
+
+    // std::transform reads from input range, applies the lambda, writes to result
+    std::transform(input.begin(), input.end(), result.begin(), [](int x) {
+        return x * x; // square each element
+    });
+
+    return result;
+}
+
+int main()
+{
+    std::vector<int> original = generateSequence(10);
+    std::vector<int> squared  = squareElements(original);
+
+    // print both side by side so you can verify squaring is correct
+    std::cout << "Original -> Squared\n";
+    for (int i = 0; i < original.size(); i++) {
+        std::cout << original[i] << " -> " << squared[i] << "\n";
+    }
+
+    return 0;
+}
