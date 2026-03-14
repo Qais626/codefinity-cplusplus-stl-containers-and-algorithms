@@ -1,0 +1,24 @@
+#include <iostream>
+#include <string>
+#include <unordered_set>
+
+std::string remove_duplicates(const std::string& input)
+{
+    std::unordered_set<char> seen;  // tracks which characters we've already encountered
+    std::string result;
+
+    for (char c : input) {
+        // .insert() returns a pair — .second is true if the element was newly inserted
+        if (seen.insert(c).second) {
+            result += c; // only add to result if this is the first time seeing this char
+        }
+    }
+    return result;
+}
+
+int main()
+{
+    std::string input = "banana";
+    std::cout << remove_duplicates(input) << std::endl; // outputs: ban
+    return 0;
+}
